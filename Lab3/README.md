@@ -81,7 +81,7 @@ MLOps_Labs/
 | Tool | Version | Why |
 |---|---|---|
 | **Git** | any recent version | to download the code and push changes |
-| **Python** | **3.11** recommended (3.10 to 3.13 work) | to run the code |
+| **Python** | **3.11** recommended (3.11 to 3.13 work) | to run the code |
 | **OpenAI API key** | an account with billing set up | for the notebook, the demo and live grading. **Not** needed for the unit tests |
 
 Get an API key at <https://platform.openai.com/api-keys>. With `gpt-4o-mini`, a full live grading run costs well under one cent.
@@ -182,7 +182,7 @@ Optional: to use a different model, add a repository **variable** (not a secret)
 
 | Trigger | What happens |
 |---|---|
-| **Push to `main`** that changes a file in `Lab3/` | Job 1 runs the offline tests on Python 3.10, 3.11 and 3.12 with a 90% coverage minimum. No API calls |
+| **Push to `main`** that changes a file in `Lab3/` | Job 1 runs the offline tests on Python 3.11, 3.12 and 3.13 with a 90% coverage minimum. No API calls |
 | **Pull request to `main`** | Same as a push |
 | **Manual run** | **Actions → Lab3 - Customer Service Bot → Run workflow**. Runs job 1, then job 2 grades the bot with the real API and fails if the score is below `min_score` |
 
