@@ -1,0 +1,31 @@
+{
+  "model_type": "RandomForestClassifier",
+  "version": "20261102041642",
+  "trained_at": "2026-11-02T04:16:42+00:00",
+  "features": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280_od315_of_diluted_wines",
+    "proline"
+  ],
+  "classes": [
+    "cultivar_1",
+    "cultivar_2",
+    "cultivar_3"
+  ],
+  "metrics": {
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "train_samples": 142,
+    "test_samples": 36
+  }
+}
