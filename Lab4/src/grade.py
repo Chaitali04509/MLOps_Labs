@@ -1,6 +1,6 @@
 """Run the course test bench (tests/test_methods.py) against the bot using the real OpenAI API.
 
-Usage (from inside Lab3):
+Usage (from inside Lab4):
     python -m src.grade --min-score 90
 """
 import argparse
@@ -35,7 +35,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     if not os.getenv("OPENAI_API_KEY"):
-        print("OPENAI_API_KEY is not set. Add it to Lab3/.env or export it first.")
+        print("OPENAI_API_KEY is not set. Add it to Lab4/.env or export it first.")
         return 1
 
     bot = CustomerServiceBot()
