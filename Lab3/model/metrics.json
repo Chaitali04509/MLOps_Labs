@@ -1,7 +1,7 @@
 {
   "model_type": "RandomForestClassifier",
-  "version": "20261102041642",
-  "trained_at": "2026-11-02T04:16:42+00:00",
+  "version": "20261102041957",
+  "trained_at": "2026-11-02T04:19:57+00:00",
   "features": [
     "alcohol",
     "malic_acid",

@@ -129,7 +129,7 @@ Python packages (installed in a later step, pinned in `requirements.txt`):
 | fastapi | 0.162.0 |
 | uvicorn | 0.54.0 |
 | scikit-learn | 1.9.1 |
-| numpy | 2.5.4 |
+| numpy | 2.4.6 |
 | joblib | 1.6.0 |
 | httpx2 | 2.16.0 (used by FastAPI's test client) |
 | pytest | 9.2.0 |
