@@ -27,7 +27,7 @@ tone = col2.selectbox("Tone", list(VALID_TONES), format_func=lambda t: f"{t.titl
 
 if st.button("Generate reply", type="primary"):
     if not api_key:
-        st.error("Add your OpenAI API key in the sidebar or in Lab4/.env")
+        st.error("Add your OpenAI API key in the sidebar or in Lab5/.env")
         st.stop()
 
     bot = CustomerServiceBot(api_key=api_key, model=model)

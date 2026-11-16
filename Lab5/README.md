@@ -1,4 +1,4 @@
-# Lab 4: Customer Service Reply Generator with Few-Shot Prompting
+# Lab 5: Customer Service Reply Generator with Few-Shot Prompting
 
 This lab is based on the [graded Fine Tuning assignment of the MLOps course](https://github.com/raminmohammadi/MLOps/tree/main/Labs/Model_Development/Fine%20Tuning). It builds a bot that writes customer service replies with the OpenAI API. The bot is given a few example replies written in the same tone (**few-shot prompting**), so its answers stay consistent with the company's style while still fitting each customer's message.
 
@@ -58,8 +58,8 @@ All changes are listed in [What I changed and why](#what-i-changed-and-why).
 ```
 MLOps_Labs/
 ├── .github/workflows/
-│   └── lab4_customer_service_bot.yml   # the pipeline (GitHub only reads workflows from the repo root)
-└── Lab4/
+│   └── lab5_customer_service_bot.yml   # the pipeline (GitHub only reads workflows from the repo root)
+└── Lab5/
     ├── README.md
     ├── Assignment.ipynb                # the completed graded assignment
     ├── app.py                          # Streamlit demo
@@ -105,7 +105,7 @@ Python packages (installed in a later step, pinned in `requirements.txt`):
 
 ```bash
 git clone https://github.com/Chaitali04509/MLOps_Labs.git
-cd MLOps_Labs/Lab4
+cd MLOps_Labs/Lab5
 ```
 
 **2. Create and activate a virtual environment**
@@ -139,7 +139,7 @@ OPENAI_API_KEY=sk-...
 
 ## Run it on your computer
 
-Run every command from inside the `Lab4` folder with the virtual environment active.
+Run every command from inside the `Lab5` folder with the virtual environment active.
 
 **Step 1: Run the unit tests (no API key needed)**
 
@@ -182,9 +182,9 @@ Optional: to use a different model, add a repository **variable** (not a secret)
 
 | Trigger | What happens |
 |---|---|
-| **Push to `main`** that changes a file in `Lab4/` | Job 1 runs the offline tests on Python 3.11, 3.12 and 3.13 with a 90% coverage minimum. No API calls |
+| **Push to `main`** that changes a file in `Lab5/` | Job 1 runs the offline tests on Python 3.11, 3.12 and 3.13 with a 90% coverage minimum. No API calls |
 | **Pull request to `main`** | Same as a push |
-| **Manual run** | **Actions → Lab4 - Customer Service Bot → Run workflow**. Runs job 1, then job 2 grades the bot with the real API and fails if the score is below `min_score` |
+| **Manual run** | **Actions → Lab5 - Customer Service Bot → Run workflow**. Runs job 1, then job 2 grades the bot with the real API and fails if the score is below `min_score` |
 
 Live grading runs only on manual runs, so pushes and pull requests never spend API credits, and forks never need your secret.
 
@@ -226,11 +226,11 @@ Live grading runs only on manual runs, so pushes and pull requests never spend A
 
 | Problem | Fix |
 |---|---|
-| `AssertionError: Set OPENAI_API_KEY in the .env file` in the notebook | Create `Lab4/.env` from `.env.example` and paste your key. Restart the notebook kernel afterwards |
-| `OPENAI_API_KEY is not set` from `src.grade` | Same fix. Run the command from inside `Lab4/` so `.env` is found |
+| `AssertionError: Set OPENAI_API_KEY in the .env file` in the notebook | Create `Lab5/.env` from `.env.example` and paste your key. Restart the notebook kernel afterwards |
+| `OPENAI_API_KEY is not set` from `src.grade` | Same fix. Run the command from inside `Lab5/` so `.env` is found |
 | `openai.AuthenticationError` / `401` | The key is wrong or was revoked. Create a new one |
 | `openai.RateLimitError` / `429` with `insufficient_quota` | Your OpenAI account has no credit. Add billing at <https://platform.openai.com/settings/organization/billing> |
-| `ModuleNotFoundError: No module named 'src'` or `'tests'` | Run commands from inside `Lab4/`, and use `python -m src.grade`, not `python src/grade.py` |
+| `ModuleNotFoundError: No module named 'src'` or `'tests'` | Run commands from inside `Lab5/`, and use `python -m src.grade`, not `python src/grade.py` |
 | Test bench `response_generation` score below 100 | The bench checks for exact words such as "apology", "process" and "steps". A good reply that says "I apologize" instead of "apology" loses 10 points. This is expected, so the default quality gate is 90, not 100 |
 | Job 2 doesn't run | It runs only on **manual** runs with **run_live_test** ticked |
 | Job 2 fails at "Check that the API key secret exists" | Add the `OPENAI_API_KEY` repository secret (see [Run it on GitHub Actions](#run-it-on-github-actions)) |
