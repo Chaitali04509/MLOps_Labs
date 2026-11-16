@@ -1,0 +1,32 @@
+# Runs the Lab 3 API and the Lab 4 dashboard together.
+#   cd Lab6
+#   docker compose up --build
+# Dashboard: http://localhost:8501   API docs: http://localhost:8000/docs
+
+name: wine-classifier
+
+services:
+  api:
+    build:
+      context: ..                 # repository root, so Lab3/ can be copied
+      dockerfile: Lab6/api.Dockerfile
+    image: wine-api:latest
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+    # Uses the HEALTHCHECK from api.Dockerfile
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: Lab6/dashboard.Dockerfile
+    image: wine-dashboard:latest
+    ports:
+      - "${DASHBOARD_PORT:-8501}:8501"
+    environment:
+      # Containers reach each other by service name on the compose network
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy   # start only once the model is loaded
+    restart: unless-stopped

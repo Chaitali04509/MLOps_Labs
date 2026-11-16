@@ -1,0 +1,8 @@
+# Keep the build context small: no virtual environments, caches, tests or git history
+**
+!Lab3/src/**
+!Lab4/dashboard.py
+!Lab4/src/**
+!Lab4/data/**
+!Lab6/requirements-*.txt
+**/__pycache__

@@ -1,0 +1,69 @@
+name: Lab6 - Docker Compose Stack
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Lab6/**'
+      - '!Lab6/**.md'
+      - 'Lab3/src/**'     # both images are built from Lab 3 and Lab 4 code
+      - 'Lab4/dashboard.py'
+      - 'Lab4/src/**'
+      - 'Lab4/data/**'
+      - '.github/workflows/lab6_docker.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Lab6/**'
+      - 'Lab3/src/**'
+      - 'Lab4/**'
+  workflow_dispatch: # allows running manually from the Actions tab
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Lab6
+
+jobs:
+  build-and-test:
+    name: Build images, start stack, test it
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Build images and start the stack (waits until both are healthy)
+      run: docker compose up --build --detach --wait --wait-timeout 180
+
+    - name: Set up Python for the tests
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install test dependencies
+      run: pip install -r requirements-test.txt
+
+    - name: Test the running stack
+      run: pytest -v
+
+    - name: Add image sizes to run summary
+      run: |
+        {
+          echo "### Images"
+          echo "| Image | Size |"
+          echo "|---|---|"
+          docker image ls --format '| {{.Repository}}:{{.Tag}} | {{.Size}} |' | grep wine-
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Show container logs
+      if: failure()
+      run: docker compose logs
+
+    - name: Stop the stack
+      if: always()
+      run: docker compose down
