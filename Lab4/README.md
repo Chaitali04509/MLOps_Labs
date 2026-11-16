@@ -8,7 +8,7 @@ The original lab is an Iris dashboard for the course's Iris API. Mine is a dashb
 - shows the **predicted cultivar, confidence and a probability chart**, and warns when confidence is low
 - **batch tab:** upload a CSV, check it for errors, predict every row, see a summary and **download the results**
 - **sidebar:** API status plus the model's version and test scores, read from the API
-- **25 tests**, including one that clicks through the dashboard against the real running API in GitHub Actions
+- **19 tests**, including one that clicks through the dashboard against the real running API in GitHub Actions
 
 All changes are listed in [What I changed and why](#what-i-changed-and-why).
 
@@ -164,7 +164,7 @@ A successful run has 4 green checks.
 | API URL hard-coded | Set in the sidebar or with the `API_URL` environment variable | The same dashboard can be pointed at a local or deployed API |
 | Errors shown as a generic "Backend error" toast | Clear messages, e.g. `API returned 422: ash: Input should be greater than or equal to 0`, and the Predict buttons are disabled while the API is offline | Users know what went wrong and how to fix it |
 | All code in one file | API client, data helpers and batch logic in `src/`, the page in `dashboard.py` | Each part can be tested on its own |
-| No tests | **25 tests**: the API client, CSV checks and chunking, the dashboard itself through Streamlit's `AppTest`, and an end-to-end test with the real API | Changes to the API or the dashboard that break the other are caught |
+| No tests | **19 tests**: the API client, CSV checks and chunking, the dashboard itself through Streamlit's `AppTest`, and an end-to-end test with the real API | Changes to the API or the dashboard that break the other are caught |
 | No CI | **GitHub Actions** with unit tests on 3 Python versions and an end-to-end job that starts both servers | Proves the two labs work together |
 
 ---
